@@ -1,0 +1,335 @@
+body {
+  background: #0f0f0f;
+  min-height: 100vh;
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container h1 {
+  display: none;
+}
+
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 24px;
+  margin-bottom: 0;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.chat-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+.message-row.user {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0;
+}
+
+.message-row.bot {
+  display: flex;
+  justify-content: flex-start;
+  margin: 12px 0;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-bubble.user {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.message-bubble.bot {
+  background: #1a1a1a;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  border-bottom-left-radius: 6px;
+  max-width: 80%;
+}
+
+/* ── Markdown rendered inside bot bubbles ── */
+.message-bubble.bot .md-h1,
+.message-bubble.bot .md-h2,
+.message-bubble.bot .md-h3 {
+  color: #a78bfa;
+  margin: 14px 0 6px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.message-bubble.bot .md-h1 { font-size: 1.25rem; border-bottom: 1px solid #333; padding-bottom: 6px; }
+.message-bubble.bot .md-h2 { font-size: 1.1rem;  }
+.message-bubble.bot .md-h3 { font-size: 1rem;    }
+
+.message-bubble.bot .md-p {
+  margin: 6px 0;
+  line-height: 1.7;
+  color: #d4d4d8;
+}
+
+.message-bubble.bot .md-ul,
+.message-bubble.bot .md-ol {
+  margin: 8px 0 8px 20px;
+  padding: 0;
+}
+
+.message-bubble.bot .md-li {
+  margin: 5px 0;
+  line-height: 1.6;
+  color: #d4d4d8;
+}
+
+.message-bubble.bot .md-strong {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.message-bubble.bot .md-code-inline {
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  color: #f472b6;
+}
+
+.message-bubble.bot .md-code-block {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  overflow-x: auto;
+  font-family: "Fira Code", monospace;
+  font-size: 0.85rem;
+  color: #86efac;
+  line-height: 1.6;
+}
+
+.message-bubble.bot .md-blockquote {
+  border-left: 3px solid #667eea;
+  margin: 8px 0;
+  padding: 6px 14px;
+  color: #a1a1aa;
+  background: #111;
+  border-radius: 0 6px 6px 0;
+}
+
+.message-bubble.bot .md-hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 12px 0;
+}
+
+.message-bubble.bot .md-link {
+  color: #818cf8;
+  text-decoration: underline;
+}
+.message-bubble.bot .md-link:hover {
+  color: #a5b4fc;
+}
+
+/* ── Force all block-level markdown elements to stack vertically ── */
+.message-bubble.bot {
+  display: block;
+}
+
+.message-bubble.bot .md-h1,
+.message-bubble.bot .md-h2,
+.message-bubble.bot .md-h3,
+.message-bubble.bot .md-p,
+.message-bubble.bot .md-ul,
+.message-bubble.bot .md-ol,
+.message-bubble.bot .md-blockquote,
+.message-bubble.bot .md-code-block,
+.message-bubble.bot .md-hr,
+.message-bubble.bot .md-table {
+  display: block;
+  width: 100%;
+}
+
+/* ── Markdown table styling ── */
+.message-bubble.bot .md-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 0.9rem;
+  overflow-x: auto;
+  display: table;
+}
+
+.message-bubble.bot .md-thead {
+  background: #2a2a2a;
+}
+
+.message-bubble.bot .md-th {
+  padding: 10px 14px;
+  border: 1px solid #444;
+  color: #a78bfa;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.message-bubble.bot .md-td {
+  padding: 8px 14px;
+  border: 1px solid #333;
+  color: #d4d4d8;
+  vertical-align: top;
+}
+
+.message-bubble.bot .md-tr:nth-child(even) .md-td {
+  background: #1e1e1e;
+}
+
+.message-bubble.bot .md-tr:hover .md-td {
+  background: #252525;
+}
+
+.welcome-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: rgba(228, 228, 231, 0.6);
+}
+
+.welcome-message h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  color: #667eea;
+}
+
+.welcome-message p {
+  font-size: 1rem;
+  color: rgba(228, 228, 231, 0.5);
+}
+
+.input-box {
+  display: flex;
+  gap: 12px;
+  background: #1a1a1a;
+  border-top: 1px solid #333;
+  border-radius: 0;
+  padding: 20px 24px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  align-items: center;
+}
+
+.input-box input {
+  flex: 1;
+  padding: 16px 20px;
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: #e0e0e0;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-box input::placeholder {
+  color: #666;
+}
+
+.input-box input:focus {
+  border-color: #667eea;
+  background: #1a1a1a;
+}
+
+.input-box button {
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input-box button:hover {
+  opacity: 0.9;
+}
+
+.input-box button:active {
+  transform: scale(0.98);
+}
+
+.file-upload-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #667eea;
+  font-size: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.file-upload-btn:hover {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
